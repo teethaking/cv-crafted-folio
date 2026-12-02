@@ -35,6 +35,7 @@ import {
 
 const navItems = [
   { id: "home", label: "Home" },
+  { id: "motion", label: "Motion" },
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
   { id: "experience", label: "Experience" },
@@ -352,7 +353,9 @@ const Portfolio = () => {
       <main>
         {/* ------------------------------ Hero ------------------------------ */}
         <section id="home" className="section-panel hero-panel">
-          <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
+          <video className="hero-video" src="/motion.mp4" autoPlay muted loop playsInline aria-hidden="true" />
+          <div className="hero-veil" aria-hidden="true" />
+          <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
             <div className="space-y-8">
               <Badge className="border-emerald-300/30 bg-emerald-300/10 px-4 py-2 text-emerald-100 hover:bg-emerald-300/15">
                 <span className="status-dot mr-2" />
@@ -402,6 +405,24 @@ const Portfolio = () => {
                 </div>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* ------------------------------ Motion ------------------------------ */}
+        <section id="motion" className="section-panel">
+          <div className="mx-auto max-w-7xl">
+            <Reveal>
+              <SectionHeader
+                eyebrow="Motion"
+                title="Never sits still."
+                description="A loop that keeps moving — the same energy I bring to the work. Sound off, on repeat."
+              />
+            </Reveal>
+            <Reveal>
+              <div className="motion-frame">
+                <video src="/motion.mp4" autoPlay muted loop playsInline controls={false} className="motion-video" />
+              </div>
+            </Reveal>
           </div>
         </section>
 
