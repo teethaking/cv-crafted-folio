@@ -11,7 +11,7 @@ developer based in Kaduna, Nigeria, working remotely.
   6,750 points, 33 issues resolved; 5 contracts live on testnet; 8 wallets in the demo)
 - **About / Skills / Experience** — keygate-stellar lead, Neziahtech/streampay
   maintainer, Drips contributor; skills from the verified CV only
-- **Selected projects** — keygate-stellar, Ezocha Farm Services, BotStickers
+- **Selected projects** — keygate-stellar, Ezocha Farm Services, Vortex
 - **Live demo** — the real keygate-stellar demo embedded in the page
   (https://keygate-stellar.netlify.app), with an open-in-new-tab option
 - **CV** — the full CV on the page, with a Print / Save-as-PDF button (print CSS

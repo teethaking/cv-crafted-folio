@@ -105,7 +105,17 @@ const experience = [
   },
 ];
 
-const projects = [
+type Project = {
+  title: string;
+  type: string;
+  description: string;
+  tech: string[];
+  links: { label: string; href: string }[];
+  status: string;
+  image?: string;
+};
+
+const projects: Project[] = [
   {
     title: "keygate-stellar",
     type: "Flagship · Soroban access control",
@@ -130,13 +140,14 @@ const projects = [
     status: "ONLINE",
   },
   {
-    title: "BotStickers",
-    type: "WhatsApp sticker bot",
+    title: "Vortex",
+    type: "WhatsApp AI bot",
     description:
-      "WhatsApp sticker bot (Baileys, Node 20) deployed on Railway. Photo, video, and link stickers; fixed ffmpeg, yt-dlp, and video-compression issues in production.",
+      "My own WhatsApp AI bot (Baileys 7, Node 20) deployed on Railway. AI assistant Riri, stickers, downloads, text-to-speech, view-once saver, group tools and games — with the login kept on a Railway volume so it stays linked.",
     tech: ["Node.js", "Baileys", "Railway"],
-    links: [{ label: "Fork on GitHub", href: "https://github.com/teethaking/BotStickers" }],
+    links: [{ label: "Repo on GitHub", href: "https://github.com/teethaking/Vortex-WhatsApp-AI-Bot" }],
     status: "RUNNING",
+    image: "/vortex-logo.jpg",
   },
 ];
 
@@ -549,7 +560,14 @@ const Portfolio = () => {
             <div className="grid gap-5 lg:grid-cols-3">
               {projects.map((project, index) => (
                 <Reveal key={project.title} delay={index * 120}>
-                  <div className="project-card flex h-full flex-col">
+                  <div className="project-card flex h-full flex-col overflow-hidden">
+                    {project.image && (
+                      <img
+                        src={project.image}
+                        alt={`${project.title} logo`}
+                        className="h-52 w-full bg-black object-contain"
+                      />
+                    )}
                     <div className="flex h-full flex-col p-6">
                       <div className="flex items-start justify-between gap-4">
                         <div>
@@ -826,9 +844,9 @@ const Portfolio = () => {
                       ezocha-farm-website.vercel.app.
                     </li>
                     <li>
-                      <strong>BotStickers</strong> — WhatsApp sticker bot (Baileys, Node 20)
-                      deployed on Railway; fixed ffmpeg/yt-dlp/video-compression issues in
-                      production.
+                      <strong>Vortex</strong> — WhatsApp AI bot (Baileys 7, Node 20)
+                      deployed on Railway; AI assistant Riri, stickers, downloads, view-once
+                      saver and group tools.
                     </li>
                   </ul>
                 </section>
