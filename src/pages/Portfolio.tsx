@@ -129,6 +129,7 @@ const projects: Project[] = [
       { label: "Server", href: "https://github.com/TeethakingBuilds/keygate-server" },
     ],
     status: "LIVE ON TESTNET",
+    image: "/keygate-cover.jpg",
   },
   {
     title: "Ezocha Farm Services",
@@ -138,6 +139,7 @@ const projects: Project[] = [
     tech: ["Next.js", "Vercel", "Serverless"],
     links: [{ label: "Visit site", href: "https://ezocha-farm-website.vercel.app" }],
     status: "ONLINE",
+    image: "/ezocha-cover.jpg",
   },
   {
     title: "Vortex",
