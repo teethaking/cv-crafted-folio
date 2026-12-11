@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import { FadeIn, LiveProjectButton } from "./primitives";
 
 interface Project {
@@ -43,6 +44,68 @@ const PROJECTS: Project[] = [
       { src: "/vortex-logo.jpg", alt: "Vortex AI assistant", position: "object-bottom" },
       { src: "/vortex-logo.jpg", alt: "Vortex WhatsApp automation", position: "object-center" },
     ],
+  },
+  {
+    number: "04",
+    category: "Stellar / Grants",
+    name: "GrantStream",
+    href: "https://github.com/TeethakingBuilds/GrantStream",
+    images: [
+      { src: "/og-grantstream.png", alt: "GrantStream — on-chain grant milestone disbursement protocol", position: "object-left" },
+      { src: "/og-grantstream.png", alt: "GrantStream project mark", position: "object-right" },
+      { src: "/og-grantstream.png", alt: "GrantStream on GitHub", position: "object-center" },
+    ],
+  },
+  {
+    number: "05",
+    category: "Stellar / Bounties",
+    name: "BountyHex",
+    href: "https://github.com/TeethakingBuilds/BountyHex",
+    images: [
+      { src: "/og-bountyhex.png", alt: "BountyHex — trustless open-source bounty protocol on Stellar", position: "object-left" },
+      { src: "/og-bountyhex.png", alt: "BountyHex project mark", position: "object-right" },
+      { src: "/og-bountyhex.png", alt: "BountyHex on GitHub", position: "object-center" },
+    ],
+  },
+  {
+    number: "06",
+    category: "Fintech / POS",
+    name: "QIE MerchantPay",
+    href: "https://github.com/teethaking/QIE-MerchantPay",
+    images: [
+      { src: "/og-qie-merchantpay.png", alt: "QIE MerchantPay — mobile-first merchant POS for QIE crypto payments", position: "object-left" },
+      { src: "/og-qie-merchantpay.png", alt: "QIE MerchantPay project mark", position: "object-right" },
+      { src: "/og-qie-merchantpay.png", alt: "QIE MerchantPay on GitHub — live on QIE mainnet", position: "object-center" },
+    ],
+  },
+];
+
+const MORE_WORK = [
+  {
+    name: "PayStream",
+    description: "TypeScript payments project.",
+    href: "https://github.com/teethaking/PayStream",
+  },
+  {
+    name: "Hydra Pay",
+    description: "Programmable capital waterfalls on Drips Network v2.",
+    href: "https://github.com/teethaking/hydra-pay",
+  },
+  {
+    name: "Stellar FundRail",
+    description: "Open-source Stellar project.",
+    href: "https://github.com/teethaking/stellar-fundrail",
+  },
+  {
+    name: "Provance Nodes",
+    description: "AI agents for the Provance canvas.",
+    href: "https://github.com/teethaking/provance-nodes",
+  },
+  {
+    name: "Open Source",
+    description:
+      "Streampay maintainer; 6,750 points and 33 issues resolved in Drips Stellar Wave 11.",
+    href: "https://github.com/teethaking",
   },
 ];
 
@@ -163,6 +226,43 @@ export default function Projects() {
             progress={scrollYProgress}
           />
         ))}
+      </div>
+
+      {/* More work */}
+      <div className="mx-auto mt-24 max-w-6xl sm:mt-32">
+        <FadeIn delay={0} y={40}>
+          <h3
+            className="hero-heading mb-10 text-center font-black uppercase leading-none tracking-tight sm:mb-14"
+            style={{ fontSize: "clamp(2.25rem, 7vw, 96px)" }}
+          >
+            More work
+          </h3>
+        </FadeIn>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {MORE_WORK.map((item, i) => (
+            <FadeIn key={item.name} delay={i * 0.08} y={24}>
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex h-full flex-col rounded-[28px] border border-[#D7E2EA]/20 p-6 transition-colors duration-200 hover:border-[#D7E2EA]/60 hover:bg-white/5 sm:p-7"
+              >
+                <span className="flex items-start justify-between gap-3">
+                  <span className="text-lg font-medium uppercase tracking-wide text-[#D7E2EA]">
+                    {item.name}
+                  </span>
+                  <ArrowUpRight
+                    className="mt-0.5 h-5 w-5 shrink-0 text-[#D7E2EA]/50 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#D7E2EA]"
+                    aria-hidden="true"
+                  />
+                </span>
+                <span className="mt-2 font-light leading-relaxed text-[#D7E2EA]/60">
+                  {item.description}
+                </span>
+              </a>
+            </FadeIn>
+          ))}
+        </div>
       </div>
     </section>
   );
