@@ -15,7 +15,7 @@ const PROJECTS: Project[] = [
     number: "01",
     category: "Stellar / Soroban",
     name: "Keygate",
-    href: "https://deploy-preview-36--keygate-stellar.netlify.app",
+    href: "https://keygate-stellar.vercel.app",
     images: [
       { src: "/keygate-cover.jpg", alt: "Keygate demo — guarded payments", position: "object-left" },
       { src: "/keygate-cover.jpg", alt: "Keygate policy engine", position: "object-right" },
