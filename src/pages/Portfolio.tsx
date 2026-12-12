@@ -151,6 +151,64 @@ const projects: Project[] = [
     status: "RUNNING",
     image: "/vortex-logo.jpg",
   },
+  {
+    title: "GrantStream",
+    type: "Stellar · Grant disbursement",
+    description:
+      "On-chain grant milestone disbursement protocol. Funders lock grant funds and release them automatically as grantees hit verifiable milestones — no trust required.",
+    tech: ["Stellar", "Soroban"],
+    links: [{ label: "Repo on GitHub", href: "https://github.com/TeethakingBuilds/GrantStream" }],
+    status: "OPEN SOURCE",
+    image: "/grantstream-cover.png",
+  },
+  {
+    title: "BountyHex",
+    type: "Stellar · Bounty protocol",
+    description:
+      "Trustless, automated open-source bounty protocol built on the Stellar network using Soroban smart contracts.",
+    tech: ["Stellar", "Soroban", "JavaScript"],
+    links: [{ label: "Repo on GitHub", href: "https://github.com/TeethakingBuilds/BountyHex" }],
+    status: "OPEN SOURCE",
+    image: "/bountyhex-cover.png",
+  },
+  {
+    title: "QIE MerchantPay",
+    type: "Fintech · Merchant POS",
+    description:
+      "Mobile-first POS app for merchants to accept QIE crypto payments with QR checkout and ~3s finality. Live on QIE mainnet, built for QIE Hackathon 2026.",
+    tech: ["JavaScript", "QIE", "Payments"],
+    links: [{ label: "Repo on GitHub", href: "https://github.com/teethaking/QIE-MerchantPay" }],
+    status: "LIVE ON MAINNET",
+    image: "/qie-merchantpay-cover.png",
+  },
+];
+
+const moreWork = [
+  {
+    name: "PayStream",
+    description: "TypeScript payments project.",
+    href: "https://github.com/teethaking/PayStream",
+  },
+  {
+    name: "Hydra Pay",
+    description: "Programmable capital waterfalls on Drips Network v2.",
+    href: "https://github.com/teethaking/hydra-pay",
+  },
+  {
+    name: "Stellar FundRail",
+    description: "Open-source Stellar project.",
+    href: "https://github.com/teethaking/stellar-fundrail",
+  },
+  {
+    name: "Provance Nodes",
+    description: "AI agents for the Provance canvas.",
+    href: "https://github.com/teethaking/provance-nodes",
+  },
+  {
+    name: "Open Source",
+    description: "Streampay maintainer; 33 issues resolved in Drips Stellar Wave 11.",
+    href: "https://github.com/teethaking",
+  },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -608,6 +666,31 @@ const Portfolio = () => {
                 </Reveal>
               ))}
             </div>
+
+            <Reveal delay={150}>
+              <div className="mt-10">
+                <div className="text-xs uppercase tracking-[0.35em] text-cyan-300/80">
+                  More work
+                </div>
+                <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {moreWork.map((item) => (
+                    <a
+                      key={item.name}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="project-card block p-5"
+                    >
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="font-black text-white">{item.name}</span>
+                        <ArrowUpRight className="h-4 w-4 shrink-0 text-cyan-300/80" />
+                      </div>
+                      <p className="mt-2 text-sm text-slate-400">{item.description}</p>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
           </div>
         </section>
 
